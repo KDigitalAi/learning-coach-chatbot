@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Coach - Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-lc">LC</div>
+    </div>
+    
+    <div class="chat-container">
+        <div class="content-header">
+            <div class="header-content">
+                <h1>Learning Coach</h1>
+                <button class="trash-icon" aria-label="Delete chat">🗑️</button>
+            </div>
+        </div>
+        
+        <div class="messages-container" id="messagesContainer">
+            <!-- Messages will be dynamically added here -->
+        </div>
+        
+        <div class="input-container">
+            <button class="user-icon" aria-label="User" type="button">👤</button>
+            <input 
+                type="text" 
+                id="messageInput" 
+                placeholder="type a message" 
+                autocomplete="off"
+                maxlength="1000"
+            >
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
