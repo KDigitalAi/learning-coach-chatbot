@@ -34,16 +34,17 @@ export default async function handler(request) {
       );
     }
 
-    // Save user message to database
-    await saveMessage(sessionId, 'user', message.trim());
-
-    // Get recent conversation history for context
+    // Get recent conversation history for context BEFORE saving new message
+    // This avoids querying the message we just saved and reduces database calls
     const recentMessages = await getRecentMessages(sessionId, 10);
 
-    // Generate chatbot response using OpenAI
+    // Save user message (fast operation, we wait to ensure it's saved)
+    await saveMessage(sessionId, 'user', message.trim());
+
+    // Generate chatbot response using OpenAI (slowest operation - this is the bottleneck)
     const response = await generateResponse(recentMessages, message.trim());
 
-    // Save assistant response to database
+    // Save assistant message (wait to ensure it completes in serverless environment)
     await saveMessage(sessionId, 'assistant', response);
 
     // Return response to frontend
